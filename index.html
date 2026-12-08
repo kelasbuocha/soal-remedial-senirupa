@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal Remedial Ulangan Seni Rupa Semester Ganjil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka (untuk sentuhan artistik namun sangat terbaca di PID) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js untuk Efek Suara Peringatan & Transisi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF8F5;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(251, 146, 60, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.12) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(99, 102, 241, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Pola Kanvas Halus */
+        .canvas-texture {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Animasi Halus */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseUrgent {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            50% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+        }
+        .timer-urgent {
+            animation: pulseUrgent 1s infinite;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .slide-enter {
+            animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between canvas-texture select-none">
+
+    <!-- Dekorasi Artistik Latar Belakang -->
+    <div class="fixed top-6 left-6 text-amber-500/20 text-7xl pointer-events-none animate-float hidden lg:block">
+        <i class="fa-solid fa-palette"></i>
+    </div>
+    <div class="fixed bottom-8 right-8 text-teal-500/20 text-7xl pointer-events-none animate-float hidden lg:block" style="animation-delay: 2s;">
+        <i class="fa-solid fa-paintbrush"></i>
+    </div>
+    <div class="fixed top-1/2 left-4 text-rose-500/15 text-6xl pointer-events-none animate-float hidden xl:block" style="animation-delay: 1s;">
+        <i class="fa-solid fa-shapes"></i>
+    </div>
+
+    <!-- KONTENER UTAMA -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8 z-10">
+
+        <!-- ==========================================
+             1. HALAMAN DEPAN (LANDING & PENGATURAN)
+             ========================================== -->
+        <section id="screen-home" class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-amber-100 overflow-hidden transition-all duration-300">
+            <!-- Banner Header Artistik -->
+            <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-6 sm:p-8 text-white relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-xl"></div>
+                <div class="absolute left-1/3 -bottom-10 w-32 h-32 bg-yellow-300/20 rounded-full blur-lg"></div>
+                
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <span class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-palette"></i> Mata Pelajaran: Seni Rupa
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-slate-900/25 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold">
+                        <i class="fa-solid fa-graduation-cap"></i> Kelas VI (Enam) • 20 Soal PG
+                    </span>
+                </div>
+
+                <h1 class="font-display text-2xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight drop-shadow-sm">
+                    SOAL REMEDIAL ULANGAN SENI RUPA SEMESTER GANJIL
+                </h1>
+            </div>
+
+            <!-- Isi Halaman Depan -->
+            <div class="p-6 sm:p-8 space-y-6">
+                
+                <!-- Kotak Petunjuk Pengerjaan -->
+                <div class="bg-amber-50/90 border-2 border-amber-200/80 rounded-2xl p-5 sm:p-6">
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-amber-900 flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center text-sm shadow-sm">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </span>
+                        Petunjuk Pelaksanaan Remedial
+                    </h2>
+                    <ul class="space-y-2.5 text-slate-700 text-base sm:text-lg leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-teal-600 mt-1.5"></i>
+                            <span>Soal terdiri dari <strong>20 butir Pilihan Ganda</strong> (Bab 1: Unsur & Prinsip Seni Rupa, Bab 2: Menggambar Ritme, dan Bab 3: Kerajinan Anyaman).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-clock text-orange-500 mt-1.5"></i>
+                            <span>Setiap soal akan ditampilkan secara otomatis sesuai <strong>durasi waktu yang telah diatur</strong> di bawah ini, dan akan <strong>berpindah sendiri ke soal berikutnya</strong> saat waktu habis.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-volume-high text-rose-500 mt-1.5"></i>
+                            <span>Akan terdengar <strong>bunyi peringatan (detak)</strong> ketika sisa waktu pada soal tinggal <strong>10 detik terakhir</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-pen-to-square text-indigo-500 mt-1.5"></i>
+                            <span>Tuliskan jawaban terbaikmu (<strong>A, B, C, atau D</strong>) pada lembar jawaban yang telah disediakan sebelum soal berganti!</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pengaturan Waktu Per Soal -->
+                <div class="bg-slate-50 border-2 border-slate-200/80 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <label class="font-display text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center text-sm shadow-sm">
+                                <i class="fa-solid fa-stopwatch"></i>
+                            </span>
+                            Pengaturan Waktu per Soal
+                        </label>
+                        <span id="selected-time-badge" class="inline-block bg-teal-100 text-teal-800 font-bold px-3.5 py-1 rounded-full text-sm">
+                            Terpilih: 60 Detik (1 Menit) / soal
+                        </span>
+                    </div>
+
+                    <!-- Tombol Pilihan Cepat (Hingga 3 Menit) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5" id="preset-buttons">
+                        <button type="button" data-seconds="30" class="preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-slate-200 bg-white text-slate-700 hover:border-teal-500 hover:bg-teal-50 transition-all cursor-pointer">
+                            30 Detik
+                        </button>
+                        <button type="button" data-seconds="45" class="preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-slate-200 bg-white text-slate-700 hover:border-teal-500 hover:bg-teal-50 transition-all cursor-pointer">
+                            45 Detik
+                        </button>
+                        <button type="button" data-seconds="60" class="preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-teal-600 bg-teal-600 text-white shadow-md transition-all cursor-pointer">
+                            1 Menit
+                        </button>
+                        <button type="button" data-seconds="90" class="preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-slate-200 bg-white text-slate-700 hover:border-teal-500 hover:bg-teal-50 transition-all cursor-pointer">
+                            1,5 Menit
+                        </button>
+                        <button type="button" data-seconds="120" class="preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-slate-200 bg-white text-slate-700 hover:border-teal-500 hover:bg-teal-50 transition-all cursor-pointer">
+                            2 Menit
+                        </button>
+                        <button type="button" data-seconds="180" class="preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-slate-200 bg-white text-slate-700 hover:border-teal-500 hover:bg-teal-50 transition-all cursor-pointer">
+                            3 Menit
+                        </button>
+                    </div>
+
+                    <!-- Kolom Pengaturan Waktu Manual -->
+                    <div class="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div class="text-sm font-semibold text-slate-600">
+                            <i class="fa-solid fa-sliders text-teal-600 mr-1.5"></i> Atur Waktu Manual (Maks. 3 Menit / 180 Detik):
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <div class="flex items-center bg-white border-2 border-slate-300 rounded-xl px-3 py-1.5 focus-within:border-teal-500">
+                                <input type="number" id="manual-minutes" min="0" max="3" value="1" class="w-12 text-center font-bold text-slate-800 focus:outline-none text-base" aria-label="Menit">
+                                <span class="text-xs font-bold text-slate-400 uppercase ml-1">Menit</span>
+                            </div>
+                            <span class="font-bold text-slate-400">:</span>
+                            <div class="flex items-center bg-white border-2 border-slate-300 rounded-xl px-3 py-1.5 focus-within:border-teal-500">
+                                <input type="number" id="manual-seconds" min="0" max="59" value="0" class="w-12 text-center font-bold text-slate-800 focus:outline-none text-base" aria-label="Detik">
+                                <span class="text-xs font-bold text-slate-400 uppercase ml-1">Detik</span>
+                            </div>
+                            <button type="button" id="btn-test-sound" title="Uji Bunyi Peringatan 10 Detik" class="p-2.5 rounded-xl bg-amber-100 text-amber-700 hover:bg-amber-200 font-semibold text-sm transition-colors cursor-pointer">
+                                <i class="fa-solid fa-bell"></i> Cek Suara
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Utama -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+                    <button type="button" id="btn-open-key-home" class="py-4 px-6 rounded-2xl font-bold text-base sm:text-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                        <i class="fa-solid fa-key text-amber-600"></i>
+                        Lihat Kunci Jawaban (Guru)
+                    </button>
+
+                    <button type="button" id="btn-start-quiz" class="py-4 px-8 rounded-2xl font-display font-bold text-lg sm:text-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white shadow-lg shadow-teal-600/30 hover:shadow-xl transform hover:-translate-y-0.5 flex items-center justify-center gap-3 transition-all cursor-pointer">
+                        <i class="fa-solid fa-play"></i>
+                        MULAI MENAMPILKAN SOAL
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. HALAMAN PENAMPIL SOAL (1 HALAMAN 1 SOAL)
+             ========================================== -->
+        <section id="screen-quiz" class="hidden w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-slate-200 overflow-hidden flex flex-col">
+            
+            <!-- Header Bar Soal & Timer -->
+            <div class="bg-slate-900 text-white px-5 py-4 sm:px-8 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+                <!-- Info Nomor & Bab -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-display font-extrabold text-xl sm:text-2xl px-4 py-2 rounded-2xl shadow-md">
+                        Soal <span id="q-number">1</span><span class="text-sm sm:text-base font-bold opacity-80">/20</span>
+                    </div>
+                    <div>
+                        <span id="q-chapter" class="inline-block text-xs sm:text-sm font-bold uppercase tracking-wider text-teal-300 bg-teal-950/80 border border-teal-700/50 px-3 py-1 rounded-full">
+                            Bab 1 – Mengenal Unsur dan Prinsip Seni Rupa
+                        </span>
+                        <div class="text-xs text-slate-400 mt-1 hidden sm:block">
+                            Remedial Ulangan Seni Rupa • Kelas VI
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indikator Timer Besar (Mudah dibaca di PID) -->
+                <div class="flex items-center gap-3">
+                    <div id="pause-indicator" class="hidden bg-amber-500/20 border border-amber-400 text-amber-300 px-3 py-1.5 rounded-xl text-sm font-bold animate-pulse">
+                        <i class="fa-solid fa-pause mr-1"></i> DIJEDA
+                    </div>
+                    <div id="timer-box" class="flex items-center gap-3 bg-slate-800 border-2 border-slate-700 px-4 sm:px-5 py-2 rounded-2xl transition-colors duration-300">
+                        <i id="timer-icon" class="fa-solid fa-hourglass-half text-amber-400 text-xl sm:text-2xl"></i>
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Sisa Waktu</div>
+                            <div id="timer-display" class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-white tabular-nums">
+                                01:00
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-home-from-quiz" title="Kembali ke Halaman Utama" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer">
+                        <i class="fa-solid fa-house text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar Waktu -->
+            <div class="w-full h-2.5 bg-slate-200 overflow-hidden">
+                <div id="timer-progress" class="h-full bg-gradient-to-r from-teal-500 via-amber-400 to-rose-500 transition-all duration-300 ease-linear" style="width: 100%;"></div>
+            </div>
+
+            <!-- Konten Pertanyaan & Pilihan Jawaban -->
+            <div id="question-container" class="p-6 sm:p-8 md:p-10 flex-grow space-y-6 sm:space-y-8 slide-enter">
+                <!-- Teks Pertanyaan -->
+                <div class="bg-amber-50/60 border-l-8 border-amber-500 rounded-r-2xl p-5 sm:p-7 shadow-sm">
+                    <p id="q-text" class="text-xl sm:text-2xl md:text-[26px] font-bold text-slate-800 leading-relaxed whitespace-pre-line">
+                        Memuat pertanyaan...
+                    </p>
+                </div>
+
+                <!-- Pilihan Ganda A, B, C, D -->
+                <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Opsi akan dirender via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Bilah Navigasi Bawah (Sebelumnya, Jeda, Selanjutnya) -->
+            <div class="bg-slate-100 border-t-2 border-slate-200 px-5 py-4 sm:px-8 sm:py-5 flex flex-wrap items-center justify-between gap-3">
+                <!-- Tombol Sebelumnya -->
+                <button type="button" id="btn-prev" class="flex-1 sm:flex-none py-3.5 px-6 rounded-2xl font-bold text-base sm:text-lg bg-white hover:bg-slate-200 text-slate-700 border-2 border-slate-300 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Sebelumnya</span>
+                </button>
+
+                <!-- Tombol Jeda / Lanjutkan -->
+                <button type="button" id="btn-pause" class="flex-1 sm:flex-none py-3.5 px-8 rounded-2xl font-bold text-base sm:text-lg bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                    <i id="pause-icon" class="fa-solid fa-pause"></i>
+                    <span id="pause-text">Jeda Waktu</span>
+                </button>
+
+                <!-- Tombol Selanjutnya -->
+                <button type="button" id="btn-next" class="flex-1 sm:flex-none py-3.5 px-6 rounded-2xl font-bold text-base sm:text-lg bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-600/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                    <span id="next-text">Selanjutnya</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. HALAMAN SELESAI (REKAP AKHIR)
+             ========================================== -->
+        <section id="screen-finish" class="hidden w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-teal-100 overflow-hidden text-center p-8 sm:p-12 space-y-6">
+            <div class="w-24 h-24 mx-auto bg-gradient-to-br from-teal-400 to-emerald-600 text-white rounded-3xl flex items-center justify-center text-5xl shadow-lg transform rotate-3">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            
+            <div class="space-y-2">
+                <span class="inline-block bg-teal-100 text-teal-800 font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">
+                    Waktu Ujian Selesai
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-800">
+                    Semua 20 Soal Telah Ditampilkan!
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto">
+                    Silakan periksa kembali kelengkapan identitas pada lembar jawaban masing-masing sebelum dikumpulkan kepada guru.
+                </p>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button type="button" id="btn-open-key-finish" class="w-full sm:w-auto py-4 px-7 rounded-2xl font-bold text-lg bg-amber-500 hover:bg-amber-600 text-white shadow-lg shadow-amber-500/30 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                    <i class="fa-solid fa-key"></i>
+                    Tampilkan Kunci Jawaban
+                </button>
+
+                <button type="button" id="btn-restart" class="w-full sm:w-auto py-4 px-7 rounded-2xl font-bold text-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Kembali ke Halaman Awal
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         MODAL KUNCI JAWABAN (KHUSUS GURU / PEMBAHASAN)
+         ========================================== -->
+    <div id="modal-answer-key" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border-2 border-amber-200 flex flex-col overflow-hidden">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center text-lg font-bold">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold">Kunci Jawaban & Materi</h3>
+                        <p class="text-xs sm:text-sm text-slate-300">Soal Remedial Seni Rupa Semester Ganjil • Kelas VI</p>
+                    </div>
+                </div>
+                <button type="button" id="btn-close-key" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-rose-500 text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Isi Tabel Kunci Jawaban -->
+            <div class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4" id="answer-key-list">
+                <!-- Diisi otomatis dari data soal -->
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex justify-end">
+                <button type="button" id="btn-close-key-bottom" class="py-2.5 px-6 rounded-xl font-bold bg-slate-800 hover:bg-slate-900 text-white transition-colors cursor-pointer">
+                    Tutup Kunci Jawaban
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi Ringan -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl font-semibold text-sm flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-300">
+        <i class="fa-solid fa-circle-info text-amber-400"></i>
+        <span id="toast-text">Pesan</span>
+    </div>
+
+    <!-- Footer Sederhana -->
+    <footer class="text-center py-3 text-xs sm:text-sm text-slate-500 font-medium z-10">
+        Media Evaluasi Interaktif Seni Rupa • Dirancang untuk Papan Interaktif Digital (PID)
+    </footer>
+
+    <!-- ==========================================
+         SCRIPT LOGIKA APLIKASI, DATA SOAL & AUDIO
+         ========================================== -->
+    <script>
+        // 1. DATA 20 SOAL & KUNCI JAWABAN (Sumber: Dokumen SOAL REMEDIAL SENI RUPA.docx)
+        const quizData = [
+            {
+                no: 1,
+                bab: "Bab 1 – Mengenal Unsur dan Prinsip Seni Rupa",
+                question: "Benda yang terlihat berwarna merah ketika terkena cahaya putih karena pigmennya memiliki sifat ....",
+                options: {
+                    A: "memantulkan cahaya merah dan menyerap sebagian besar warna lainnya",
+                    B: "menyerap seluruh cahaya yang mengenai permukaannya",
+                    C: "memantulkan semua warna dengan jumlah yang sama",
+                    D: "memantulkan cahaya biru dan menyerap warna merah"
+                },
+                answer: "A",
+                materi: "Warna dan pigmen"
+            },
+            {
+                no: 2,
+                bab: "Bab 1 – Mengenal Unsur dan Prinsip Seni Rupa",
+                question: "Seorang siswa ingin menghasilkan warna ungu untuk mewarnai bunga. Campuran warna yang harus digunakan adalah ....",
+                options: {
+                    A: "merah dan kuning",
+                    B: "kuning dan biru",
+                    C: "merah dan biru",
+                    D: "hijau dan kuning"
+                },
+                answer: "C",
+                materi: "Kelompok warna"
+            },
+            {
+                no: 3,
+                bab: "Bab 1 – Mengenal Unsur dan Prinsip Seni Rupa",
+                question: "Permukaan kulit pohon yang benar-benar terasa kasar ketika disentuh merupakan contoh ....",
+                options: {
+                    A: "tekstur semu",
+                    B: "tekstur nyata",
+                    C: "tekstur warna",
+                    D: "tekstur gambar"
+                },
+                answer: "B",
+                materi: "Tekstur nyata"
+            },
+            {
+                no: 4,
+                bab: "Bab 1 – Mengenal Unsur dan Prinsip Seni Rupa",
+                question: "Ketika menggambar sebuah vas bunga, sumber cahaya berada di sebelah kanan atas. Bagian vas yang tidak terkena cahaya secara langsung sebaiknya diberi warna ....",
+                options: {
+                    A: "lebih terang",
+                    B: "putih",
+                    C: "lebih gelap",
+                    D: "sama terang dengan bagian lainnya"
+                },
+                answer: "C",
+                materi: "Gelap terang"
+            },
+            {
+                no: 5,
+                bab: "Bab 1 – Mengenal Unsur dan Prinsip Seni Rupa",
+                question: "Sebuah hiasan memiliki bentuk dan ukuran yang sama pada bagian kanan dan kiri. Prinsip keseimbangan yang digunakan adalah ....",
+                options: {
+                    A: "asimetris",
+                    B: "bebas",
+                    C: "tidak beraturan",
+                    D: "simetris"
+                },
+                answer: "D",
+                materi: "Keseimbangan simetris"
+            },
+            {
+                no: 6,
+                bab: "Bab 1 – Mengenal Unsur dan Prinsip Seni Rupa",
+                question: "Pengulangan unsur seni rupa yang sama secara teratur sehingga membentuk pola disebut ....",
+                options: {
+                    A: "repetisi",
+                    B: "oposisi",
+                    C: "transisi",
+                    D: "komposisi"
+                },
+                answer: "A",
+                materi: "Ritme repetisi"
+            },
+            {
+                no: 7,
+                bab: "Bab 2 – Menggambar Ritme dalam Seni Rupa",
+                question: "Dalam sebuah hiasan pagar, batang besi berukuran besar dan kecil disusun secara bergantian. Jenis ritme yang digunakan adalah ....",
+                options: {
+                    A: "repetisi",
+                    B: "oposisi",
+                    C: "transisi",
+                    D: "simetris"
+                },
+                answer: "B",
+                materi: "Ritme oposisi"
+            },
+            {
+                no: 8,
+                bab: "Bab 2 – Menggambar Ritme dalam Seni Rupa",
+                question: "Seorang siswa membuat pola lingkaran dengan ukuran yang berubah secara bertahap dari besar, sedikit lebih kecil, lebih kecil, hingga paling kecil. Pola tersebut termasuk jenis ritme ....",
+                options: {
+                    A: "repetisi",
+                    B: "oposisi",
+                    C: "transisi",
+                    D: "acak"
+                },
+                answer: "C",
+                materi: "Ritme transisi"
+            },
+            {
+                no: 9,
+                bab: "Bab 2 – Menggambar Ritme dalam Seni Rupa",
+                question: "Sebuah bingkai foto dihiasi motif bintang dan lingkaran yang disusun bergantian secara teratur. Prinsip seni rupa yang terlihat pada bingkai tersebut adalah ....",
+                options: {
+                    A: "tekstur",
+                    B: "gelap terang",
+                    C: "proporsi",
+                    D: "ritme"
+                },
+                answer: "D",
+                materi: "Prinsip ritme"
+            },
+            {
+                no: 10,
+                bab: "Bab 2 – Menggambar Ritme dalam Seni Rupa",
+                question: "Sebelum membuat gambar hiasan dengan pola ritme, seorang siswa sebaiknya membuat rancangan menggunakan pensil terlebih dahulu. Tujuan tindakan tersebut adalah ....",
+                options: {
+                    A: "memudahkan memperbaiki kesalahan pada gambar",
+                    B: "membuat kertas menjadi lebih tebal",
+                    C: "mempercepat proses pewarnaan",
+                    D: "menghilangkan kebutuhan menggunakan alat gambar"
+                },
+                answer: "A",
+                materi: "Langkah menggambar ritme"
+            },
+            {
+                no: 11,
+                bab: "Bab 2 – Menggambar Ritme dalam Seni Rupa",
+                question: "Perhatikan dua pola berikut!\nPola A: Lingkaran dengan ukuran sama yang diulang secara teratur.\nPola B: Lingkaran yang ukurannya berubah secara bertahap dari besar ke kecil.\nPasangan jenis ritme yang tepat adalah ....",
+                options: {
+                    A: "Pola A transisi, Pola B repetisi",
+                    B: "Pola A repetisi, Pola B transisi",
+                    C: "Pola A oposisi, Pola B repetisi",
+                    D: "Pola A transisi, Pola B oposisi"
+                },
+                answer: "B",
+                materi: "Jenis ritme"
+            },
+            {
+                no: 12,
+                bab: "Bab 2 – Menggambar Ritme dalam Seni Rupa",
+                question: "Dalam membuat hiasan kain batik, motif bunga dan daun disusun berulang dengan jarak yang teratur. Tujuan penyusunan tersebut adalah ....",
+                options: {
+                    A: "menghasilkan tekstur nyata",
+                    B: "menghasilkan bayangan",
+                    C: "menciptakan irama atau ritme yang teratur",
+                    D: "membuat gambar terlihat tidak seimbang"
+                },
+                answer: "C",
+                materi: "Penerapan ritme"
+            },
+            {
+                no: 13,
+                bab: "Bab 2 – Menggambar Ritme dalam Seni Rupa",
+                question: "Sebuah bidang gambar memiliki titik-titik yang awalnya berjarak rapat, kemudian semakin renggang secara bertahap. Teknik ritme yang diterapkan adalah ....",
+                options: {
+                    A: "repetisi",
+                    B: "oposisi",
+                    C: "simetris",
+                    D: "transisi"
+                },
+                answer: "D",
+                materi: "Ritme transisi"
+            },
+            {
+                no: 14,
+                bab: "Bab 3 – Mengenal dan Mengeksplorasi Anyaman",
+                question: "Berikut ini yang termasuk bahan alam untuk membuat kerajinan anyaman adalah ....",
+                options: {
+                    A: "plastik dan karet",
+                    B: "bambu dan daun pandan",
+                    C: "kain sintetis dan plastik",
+                    D: "kaca dan aluminium"
+                },
+                answer: "B",
+                materi: "Bahan alam"
+            },
+            {
+                no: 15,
+                bab: "Bab 3 – Mengenal dan Mengeksplorasi Anyaman",
+                question: "Seorang pengrajin ingin membuat kursi dan meja dengan teknik anyaman. Bahan yang paling sesuai digunakan karena kuat adalah ....",
+                options: {
+                    A: "kertas gambar",
+                    B: "eceng gondok",
+                    C: "rotan",
+                    D: "daun kering"
+                },
+                answer: "C",
+                materi: "Kegunaan rotan"
+            },
+            {
+                no: 16,
+                bab: "Bab 3 – Mengenal dan Mengeksplorasi Anyaman",
+                question: "Eceng gondok merupakan tanaman air yang dapat dimanfaatkan untuk membuat kerajinan berupa ....",
+                options: {
+                    A: "tas dan keranjang",
+                    B: "gelas dan piring kaca",
+                    C: "meja dan kursi besi",
+                    D: "patung batu"
+                },
+                answer: "A",
+                materi: "Kegunaan eceng gondok"
+            },
+            {
+                no: 17,
+                bab: "Bab 3 – Mengenal dan Mengeksplorasi Anyaman",
+                question: "Plastik bekas dapat dimanfaatkan untuk membuat tas anyaman. Namun, sisa potongan plastik tidak boleh dibuang ke sungai karena ....",
+                options: {
+                    A: "plastik mudah berubah menjadi daun",
+                    B: "plastik dapat menyuburkan air sungai",
+                    C: "plastik membuat ikan lebih mudah berkembang biak",
+                    D: "plastik dapat mencemari lingkungan"
+                },
+                answer: "D",
+                materi: "Lingkungan"
+            },
+            {
+                no: 18,
+                bab: "Bab 3 – Mengenal dan Mengeksplorasi Anyaman",
+                question: "Dalam kerajinan anyaman, motif merupakan ....",
+                options: {
+                    A: "warna yang digunakan untuk menghias anyaman",
+                    B: "pola atau susunan yang terbentuk dari persilangan bahan anyaman",
+                    C: "ukuran bahan yang digunakan untuk membuat keranjang",
+                    D: "alat untuk memotong bahan anyaman"
+                },
+                answer: "B",
+                materi: "Motif anyaman"
+            },
+            {
+                no: 19,
+                bab: "Bab 3 – Mengenal dan Mengeksplorasi Anyaman",
+                question: "Dua pengrajin menggunakan bahan bambu untuk membuat keranjang. Pengrajin pertama membuat pola kotak-kotak, sedangkan pengrajin kedua membuat pola diagonal.\nKesimpulan yang tepat adalah ....",
+                options: {
+                    A: "bambu hanya dapat menghasilkan satu jenis motif",
+                    B: "bahan anyaman menentukan satu bentuk pola saja",
+                    C: "bahan yang sama dapat menghasilkan motif anyaman yang berbeda",
+                    D: "motif anyaman tidak dipengaruhi oleh teknik penyusunan"
+                },
+                answer: "C",
+                materi: "Variasi motif"
+            },
+            {
+                no: 20,
+                bab: "Bab 3 – Mengenal dan Mengeksplorasi Anyaman",
+                question: "Para pengrajin tetap mempertahankan keterampilan menganyam bambu dan rotan, tetapi juga menciptakan motif baru agar produknya lebih menarik.\nSikap tersebut menunjukkan bahwa kerajinan anyaman ....",
+                options: {
+                    A: "merupakan warisan keterampilan yang dapat dikembangkan melalui kreativitas",
+                    B: "tidak boleh mengalami perubahan",
+                    C: "hanya dapat dibuat menggunakan bahan sintetis",
+                    D: "tidak memiliki manfaat bagi masyarakat"
+                },
+                answer: "A",
+                materi: "Warisan dan kreativitas"
+            }
+        ];
+
+        // 2. STATE APLIKASI
+        let durationPerQuestion = 60; // Default 60 detik (1 menit)
+        let currentIndex = 0;
+        let timeLeft = 60;
+        let timerInterval = null;
+        let isPaused = false;
+        let synth = null;
+
+        // 3. ELEMEN DOM
+        const screenHome = document.getElementById('screen-home');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenFinish = document.getElementById('screen-finish');
+        const modalKey = document.getElementById('modal-answer-key');
+
+        const presetBtns = document.querySelectorAll('.preset-btn');
+        const manualMinInput = document.getElementById('manual-minutes');
+        const manualSecInput = document.getElementById('manual-seconds');
+        const selectedTimeBadge = document.getElementById('selected-time-badge');
+
+        const qNumberEl = document.getElementById('q-number');
+        const qChapterEl = document.getElementById('q-chapter');
+        const qTextEl = document.getElementById('q-text');
+        const optionsGridEl = document.getElementById('options-grid');
+        const questionContainerEl = document.getElementById('question-container');
+
+        const timerDisplayEl = document.getElementById('timer-display');
+        const timerBoxEl = document.getElementById('timer-box');
+        const timerIconEl = document.getElementById('timer-icon');
+        const timerProgressEl = document.getElementById('timer-progress');
+        const pauseIndicatorEl = document.getElementById('pause-indicator');
+
+        const btnPrev = document.getElementById('btn-prev');
+        const btnPause = document.getElementById('btn-pause');
+        const pauseIcon = document.getElementById('pause-icon');
+        const pauseText = document.getElementById('pause-text');
+        const btnNext = document.getElementById('btn-next');
+        const nextText = document.getElementById('next-text');
+
+        // 4. SISTEM AUDIO (TONE.JS) UNTUK PERINGATAN 10 DETIK & PERPINDAHAN
+        async function initAudio() {
+            if (typeof Tone !== 'undefined') {
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+                if (!synth) {
+                    synth = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.15 }
+                    }).toDestination();
+                }
+            }
+        }
+
+        function playWarningBeep(secondsRemaining) {
+            try {
+                if (!synth) return;
+                // Nada semakin tinggi di 3 detik terakhir
+                const note = secondsRemaining <= 3 ? "A5" : "E5";
+                synth.triggerAttackRelease(note, "16n");
+            } catch (e) {
+                console.warn("Audio belum aktif:", e);
+            }
+        }
+
+        function playTransitionChime() {
+            try {
+                if (!synth) return;
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("G5", "8n", now + 0.1);
+            } catch (e) {
+                console.warn("Audio transisi gagal:", e);
+            }
+        }
+
+        // 5. FUNGSI NOTIFIKASI TOAST
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        // 6. PENGATURAN WAKTU (PRESET & MANUAL)
+        function formatTimeText(totalSec) {
+            const m = Math.floor(totalSec / 60);
+            const s = totalSec % 60;
+            if (m > 0 && s > 0) return `${totalSec} Detik (${m} Menit ${s} Detik) / soal`;
+            if (m > 0) return `${totalSec} Detik (${m} Menit) / soal`;
+            return `${totalSec} Detik / soal`;
+        }
+
+        function setDuration(totalSec) {
+            // Batasi minimal 5 detik dan maksimal 180 detik (3 menit)
+            let clamped = Math.max(5, Math.min(180, totalSec));
+            durationPerQuestion = clamped;
+
+            const m = Math.floor(clamped / 60);
+            const s = clamped % 60;
+            manualMinInput.value = m;
+            manualSecInput.value = s;
+
+            selectedTimeBadge.textContent = `Terpilih: ${formatTimeText(clamped)}`;
+
+            // Perbarui gaya tombol preset
+            presetBtns.forEach(btn => {
+                const btnSec = parseInt(btn.dataset.seconds, 10);
+                if (btnSec === clamped) {
+                    btn.className = "preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-teal-600 bg-teal-600 text-white shadow-md transition-all cursor-pointer";
+                } else {
+                    btn.className = "preset-btn py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base border-2 border-slate-200 bg-white text-slate-700 hover:border-teal-500 hover:bg-teal-50 transition-all cursor-pointer";
+                }
+            });
+        }
+
+        presetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setDuration(parseInt(btn.dataset.seconds, 10));
+            });
+        });
+
+        function handleManualInput() {
+            let m = parseInt(manualMinInput.value, 10) || 0;
+            let s = parseInt(manualSecInput.value, 10) || 0;
+
+            if (m < 0) m = 0;
+            if (m > 3) m = 3;
+            if (s < 0) s = 0;
+            if (s > 59) s = 59;
+
+            let total = (m * 60) + s;
+            if (total > 180) {
+                total = 180;
+                showToast("Maksimal waktu per soal adalah 3 menit (180 detik).");
+            } else if (total < 5) {
+                total = 5;
+                showToast("Minimal waktu per soal adalah 5 detik.");
+            }
+            setDuration(total);
+        }
+
+        manualMinInput.addEventListener('change', handleManualInput);
+        manualSecInput.addEventListener('change', handleManualInput);
+
+        document.getElementById('btn-test-sound').addEventListener('click', async () => {
+            await initAudio();
+            playWarningBeep(10);
+            showToast("Bunyi peringatan 10 detik terakhir diuji!");
+        });
+
+        // 7. LOGIKA TAMPILAN SOAL & TIMER
+        function formatMMSS(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateTimerUI() {
+            timerDisplayEl.textContent = formatMMSS(timeLeft);
+            const percentage = (timeLeft / durationPerQuestion) * 100;
+            timerProgressEl.style.width = `${percentage}%`;
+
+            // Peringatan visual & audio saat waktu <= 10 detik
+            if (timeLeft <= 10 && timeLeft > 0) {
+                timerBoxEl.classList.remove('bg-slate-800', 'border-slate-700');
+                timerBoxEl.classList.add('bg-rose-600', 'border-rose-300', 'timer-urgent');
+                timerIconEl.className = "fa-solid fa-bell fa-shake text-white text-xl sm:text-2xl";
+            } else {
+                timerBoxEl.classList.add('bg-slate-800', 'border-slate-700');
+                timerBoxEl.classList.remove('bg-rose-600', 'border-rose-300', 'timer-urgent');
+                timerIconEl.className = "fa-solid fa-hourglass-half text-amber-400 text-xl sm:text-2xl";
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            isPaused = false;
+            updatePauseUI();
+
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeLeft--;
+                    updateTimerUI();
+
+                    // Bunyi peringatan setiap detik ketika sisa waktu <= 10 detik
+                    if (timeLeft <= 10 && timeLeft >= 1) {
+                        playWarningBeep(timeLeft);
+                    }
+
+                    // Waktu habis -> pindah otomatis ke soal berikutnya
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        playTransitionChime();
+                        goToNextQuestion(true);
+                    }
+                }
+            }, 1000);
+        }
+
+        function updatePauseUI() {
+            if (isPaused) {
+                pauseIndicatorEl.classList.remove('hidden');
+                pauseIcon.className = "fa-solid fa-play";
+                pauseText.textContent = "Lanjutkan";
+                btnPause.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+                btnPause.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+            } else {
+                pauseIndicatorEl.classList.add('hidden');
+                pauseIcon.className = "fa-solid fa-pause";
+                pauseText.textContent = "Jeda Waktu";
+                btnPause.classList.add('bg-amber-500', 'hover:bg-amber-600');
+                btnPause.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+            }
+        }
+
+        function renderQuestion(index) {
+            const item = quizData[index];
+            
+            // Reset animasi masuk
+            questionContainerEl.classList.remove('slide-enter');
+            void questionContainerEl.offsetWidth; // Trigger reflow
+            questionContainerEl.classList.add('slide-enter');
+
+            qNumberEl.textContent = item.no;
+            qChapterEl.textContent = item.bab;
+            qTextEl.textContent = item.question;
+
+            // Warna badge huruf pilihan agar artistik & kontras
+            const badgeColors = {
+                A: "bg-rose-500 text-white",
+                B: "bg-amber-500 text-white",
+                C: "bg-teal-600 text-white",
+                D: "bg-indigo-600 text-white"
+            };
+
+            optionsGridEl.innerHTML = "";
+            Object.entries(item.options).forEach(([key, text]) => {
+                const optionCard = document.createElement('div');
+                optionCard.className = "group bg-white border-2 border-slate-200 hover:border-amber-400 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all";
+                optionCard.innerHTML = `
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl ${badgeColors[key]} font-display font-bold text-xl sm:text-2xl flex items-center justify-center shadow-sm">
+                        ${key}
+                    </span>
+                    <span class="text-lg sm:text-xl font-semibold text-slate-800 leading-snug">
+                        ${text}
+                    </span>
+                `;
+                optionsGridEl.appendChild(optionCard);
+            });
+
+            // Atur status tombol navigasi
+            btnPrev.disabled = (index === 0);
+            nextText.textContent = (index === quizData.length - 1) ? "Selesai" : "Selanjutnya";
+
+            // Reset waktu untuk soal ini
+            timeLeft = durationPerQuestion;
+            updateTimerUI();
+            startTimer();
+        }
+
+        function goToNextQuestion(isAuto = false) {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            } else {
+                // Selesai semua 20 soal
+                clearInterval(timerInterval);
+                screenQuiz.classList.add('hidden');
+                screenFinish.classList.remove('hidden');
+                if (isAuto) {
+                    showToast("Waktu soal terakhir telah habis. Semua soal selesai!");
+                }
+            }
+        }
+
+        function goToPrevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        }
+
+        // 8. EVENT LISTENERS NAVIGASI
+        document.getElementById('btn-start-quiz').addEventListener('click', async () => {
+            await initAudio();
+            currentIndex = 0;
+            screenHome.classList.add('hidden');
+            screenFinish.classList.add('hidden');
+            screenQuiz.classList.remove('hidden');
+            renderQuestion(currentIndex);
+        });
+
+        btnPrev.addEventListener('click', () => {
+            goToPrevQuestion();
+        });
+
+        btnNext.addEventListener('click', () => {
+            goToNextQuestion(false);
+        });
+
+        btnPause.addEventListener('click', () => {
+            isPaused = !isPaused;
+            updatePauseUI();
+        });
+
+        function backToHome() {
+            clearInterval(timerInterval);
+            screenQuiz.classList.add('hidden');
+            screenFinish.classList.add('hidden');
+            screenHome.classList.remove('hidden');
+        }
+
+        document.getElementById('btn-home-from-quiz').addEventListener('click', backToHome);
+        document.getElementById('btn-restart').addEventListener('click', backToHome);
+
+        // 9. RENDER & KONTROL MODAL KUNCI JAWABAN
+        function populateAnswerKey() {
+            const container = document.getElementById('answer-key-list');
+            container.innerHTML = "";
+
+            quizData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-3";
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-lg bg-slate-800 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                            ${item.no}
+                        </span>
+                        <div class="truncate">
+                            <div class="text-xs font-bold text-teal-700 uppercase tracking-wide">${item.materi}</div>
+                            <div class="text-sm font-medium text-slate-700 truncate" title="${item.options[item.answer]}">
+                                ${item.options[item.answer]}
+                            </div>
+                        </div>
+                    </div>
+                    <span class="w-10 h-10 rounded-xl bg-amber-500 text-white font-display font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">
+                        ${item.answer}
+                    </span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openKeyModal() {
+            modalKey.classList.remove('hidden');
+        }
+
+        function closeKeyModal() {
+            modalKey.classList.add('hidden');
+        }
+
+        document.getElementById('btn-open-key-home').addEventListener('click', openKeyModal);
+        document.getElementById('btn-open-key-finish').addEventListener('click', openKeyModal);
+        document.getElementById('btn-close-key').addEventListener('click', closeKeyModal);
+        document.getElementById('btn-close-key-bottom').addEventListener('click', closeKeyModal);
+
+        // Tutup modal jika klik di luar area kotak putih
+        modalKey.addEventListener('click', (e) => {
+            if (e.target === modalKey) closeKeyModal();
+        });
+
+        // Inisialisasi awal saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            setDuration(60);
+            populateAnswerKey();
+        });
+    </script>
+</body>
+</html>
